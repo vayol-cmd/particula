@@ -1,0 +1,17 @@
+.carrito__cuenta { font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--particula-tinta); margin-left: 4px; }
+.carrito__vacio { display: grid; align-content: center; justify-items: start; gap: 20px; }
+.carrito__vacio p { font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; color: var(--particula-azul); }
+.carrito__lista { margin: 0; list-style: none; }
+.linea { display: grid; grid-template-columns: 84px 1fr auto; gap: 8px 16px; padding: 16px 0; border-top: 1px solid var(--linea); }
+.linea .miniatura { grid-row: span 2; width: 84px; }
+.linea h3 { font-size: 17px; line-height: 1.2; }
+.linea__datos p { margin-top: 4px; font-size: 16px; }
+.linea > .boton-icono { margin: -10px -12px 0 0; }
+.linea__importe { align-self: center; text-align: right; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; max-width: 11ch; }
+.carrito__pie { display: grid; gap: 12px; padding: 16px 24px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid var(--particula-azul); }
+.carrito__total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.carrito__total strong { font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-align: right; }
+.carrito__nota { font-size: 16px; line-height: 1.4; }
+.carrito__texto { width: 100%; height: 110px; padding: 10px; border: 1px solid var(--particula-azul); border-radius: 8px; background: var(--particula-blanco); color: inherit; font: inherit; }
+.carrito__otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
+@media (max-height: 640px) { .carrito__pie .aviso { display: none; } }

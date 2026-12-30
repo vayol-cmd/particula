@@ -1,0 +1,14 @@
+:root {
+  --particula-azul: #0800D0;
+  --particula-lima: #D3FB30;
+  --particula-marfil: #FAF1E3;
+  --particula-lavanda: #B1BDF4;
+  --particula-tinta: #15143A;
+  --particula-blanco: #FFFFFF;
+  --particula-fondo: var(--particula-marfil);
+  --particula-texto: var(--particula-tinta);
+  --particula-primario: var(--particula-azul);
+  --particula-cta: var(--particula-lima);
+  --particula-cta-texto: var(--particula-azul);
+  --particula-fuente: "DM Sans", Arial, sans-serif;
+}

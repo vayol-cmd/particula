@@ -1,0 +1,9 @@
+node_modules
+dist
+.ssr
+.DS_Store
+.env*
+*.local
+
+# originales de marca y fotos: se quedan fuera del repositorio público
+Assets/

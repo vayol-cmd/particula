@@ -1,0 +1,47 @@
+.hero { position: relative; background: var(--particula-azul); }
+.hero__escenario { position: relative; height: 100svh; min-height: 540px; overflow: hidden; background: #dfdad0; }
+.hero__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 62% 78%; }
+.hero__marco { position: relative; height: 100%; padding-top: var(--cabecera); pointer-events: none; }
+.hero__texto { position: relative; padding-top: clamp(20px, 3.4svh, 36px); pointer-events: auto; }
+.hero__titulo { font-size: clamp(42px, 6.15vw, 88px); line-height: 1.02; letter-spacing: -.04em; color: var(--particula-azul); }
+.hero__linea { display: block; overflow: clip; overflow-clip-margin: .2em; white-space: nowrap; }
+.hero__linea > span { display: inline-block; animation: linea .9s var(--curva) calc(var(--i) * 80ms) backwards; }
+@keyframes linea { from { opacity: 0; transform: translateY(70%) rotate(3deg); } }
+.hero__bajada { max-width: 34ch; margin: 14px 0 18px; font-size: clamp(16px, 1.3vw, 18px); }
+.burbujas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* encuadre 16:9 de la foto; `--ancho` y `--eje` lo colocan en cada pantalla */
+.escena { --ancho: calc(62svh * 16 / 9); --eje: 58vw; position: absolute; bottom: 0; left: calc(var(--eje) - .619 * var(--ancho)); width: var(--ancho); aspect-ratio: 16 / 9; transform-origin: 61.9% 80%; will-change: transform; }
+.capa { position: absolute; pointer-events: none; }
+.capa img { display: block; width: 100%; height: auto; }
+.capa--frasco { left: 44.449%; top: 72.288%; width: 35.11%; }
+.capa--labio { left: 44.449%; top: 77.974%; width: 35.11%; }
+.capa--pipeta { left: 56.618%; top: -33.987%; width: 40.074%; }
+.capa--gota { left: 57.353%; top: 42.222%; width: 8.456%; aspect-ratio: 230 / 384; }
+.capa--gota div { position: absolute; inset: 0; transform-origin: 50% 0; }
+[data-tira] { background: url('/fotos/hero/gota.webp') 0 0 / 100% 1000% no-repeat; }
+.gota__cuerpo { clip-path: inset(26.3% 0 0); }
+.gota__resto { clip-path: inset(0 0 73.4%); }
+.capa--onda { left: 51%; top: 75.4%; width: 21.8%; height: 7.4%; }
+.capa--onda i { position: absolute; inset: 0; border: 2px solid #cfe0ff; border-radius: 50%; opacity: 0; box-shadow: inset 0 0 12px rgb(207 224 255 / .6); }
+
+@media (min-aspect-ratio: 11/10) and (min-width: 700px) {
+  .escena { --ancho: min(100vw, 94svh * 16 / 9); --eje: 67vw; }
+  .hero__marco { display: grid; align-items: center; }
+  .hero__texto { padding: 0 0 5svh; max-width: 46vw; justify-self: start; }
+  .hero__bajada { margin: 28px 0 32px; }
+}
+@media (max-aspect-ratio: 11/10) and (min-width: 600px) { .hero__titulo { font-size: 72px; } .escena { --ancho: calc(72svh * 16 / 9); --eje: 66vw; } }
+@media (max-width: 359px) { .escena { --ancho: calc(55svh * 16 / 9); --eje: 66vw; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero { height: 245svh; }
+  .hero__escenario { position: sticky; top: 0; }
+  /* la pipeta entra por arriba y la gota respira mientras espera el scroll */
+  .capa--pipeta .entra, .capa--gota .entra { animation: baja 1.5s var(--curva) backwards; }
+  .gota__cuerpo { animation: respira 3.6s ease-in-out 1.5s infinite alternate; }
+  .capa--frasco .entra, .capa--labio .entra { animation: sube 1.3s var(--curva) backwards; }
+  @keyframes baja { from { translate: 14svh -19svh; } }
+  @keyframes sube { from { translate: 0 9svh; } }
+  @keyframes respira { to { scale: .985 1.03; } }
+}

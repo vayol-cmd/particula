@@ -1,0 +1,33 @@
+.panel {
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: none; color: var(--particula-tinta); overflow: hidden; overscroll-behavior: contain;
+}
+/* transiciones y no keyframes: si se reabre a medio cierre, continúa desde donde está */
+.panel::backdrop { background: rgb(21 20 58 / .5); transition: opacity .28s var(--curva); }
+.panel__hoja {
+  position: absolute; display: flex; flex-direction: column; background: var(--particula-marfil);
+  transition: transform .28s var(--curva), opacity .28s var(--curva);
+}
+.panel[data-cerrando]::backdrop { opacity: 0; transition-duration: .2s; }
+.panel[data-cerrando] .panel__hoja { transform: var(--desde); opacity: var(--alfa, 1); transition-duration: .2s; }
+@starting-style {
+  .panel[open]::backdrop { opacity: 0; }
+  .panel[open] .panel__hoja { transform: var(--desde); opacity: var(--alfa, 1); }
+}
+
+.panel--derecha .panel__hoja { --desde: translateX(100%); inset: 0 0 0 auto; width: min(100%, 460px); }
+.panel--izquierda .panel__hoja { --desde: translateX(-100%); inset: 0 auto 0 0; width: min(100%, 400px); background: var(--particula-azul); color: var(--particula-marfil); }
+.panel--arriba .panel__hoja { --desde: translateY(-100%); inset: 0 0 auto; max-height: 100dvh; }
+.panel--centro .panel__hoja { --desde: translateY(24px); --alfa: 0; inset: auto 0 0; max-height: 94dvh; }
+@media (min-width: 768px) {
+  .panel--centro .panel__hoja { inset: 50% auto auto 50%; width: min(880px, calc(100% - 64px)); max-height: calc(100dvh - 64px); translate: -50% -50%; }
+}
+
+.panel__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 12px 14px 24px; }
+.panel__titulo { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; color: var(--particula-azul); }
+.panel--izquierda .panel__titulo { color: inherit; }
+.panel__cuerpo { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel__hoja { --desde: none !important; --alfa: 0 !important; }
+}
