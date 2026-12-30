@@ -5,6 +5,8 @@
 .linea { display: grid; grid-template-columns: 84px 1fr auto; gap: 8px 16px; padding: 16px 0; border-top: 1px solid var(--linea); }
 .linea .miniatura { grid-row: span 2; width: 84px; }
 .linea h3 { font-size: 17px; line-height: 1.2; }
+.linea h3 a { color: inherit; text-decoration: none; }
+@media (hover: hover) { .linea h3 a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .linea__datos p { margin-top: 4px; font-size: 16px; }
 .linea > .boton-icono { margin: -10px -12px 0 0; }
 .linea__importe { align-self: center; text-align: right; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; max-width: 11ch; }

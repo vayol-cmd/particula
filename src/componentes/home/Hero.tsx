@@ -1,7 +1,7 @@
 import { publico } from '../../lib/publico';
+import { Enlace } from '../../lib/ruta';
 import { useRef } from 'react';
 import { TEXTOS } from '../../config/textos';
-import { useInterfaz } from '../../estado/interfaz';
 import { gsap, MEDIOS, useMovimiento } from '../../lib/movimiento';
 import { EscenaHero } from '../arte/EscenaHero';
 import { Icono } from '../base/Icono';
@@ -11,7 +11,6 @@ const CUADROS = 10;
 const BOCA = { x: 0.619, y: 0.8 };
 
 export function Hero() {
-  const { mostrarTienda } = useInterfaz();
   const raiz = useRef<HTMLElement>(null);
 
   useMovimiento(raiz, (mm) => {
@@ -99,9 +98,9 @@ export function Hero() {
               ))}
             </h1>
             <p className="hero__bajada">{TEXTOS.hero.bajada}</p>
-            <button type="button" className="boton boton--lima" onClick={() => mostrarTienda('todos')}>
+            <Enlace className="boton boton--lima" a="/tienda/">
               {TEXTOS.hero.cta}<Icono nombre="flecha" className="flecha" />
-            </button>
+            </Enlace>
           </div>
         </div>
       </div>

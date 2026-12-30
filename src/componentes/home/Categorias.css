@@ -6,7 +6,7 @@
 .categorias__lista { position: relative; display: grid; gap: 40px; margin: 28px 0 0; padding: 0; list-style: none; }
 .categoria {
   display: grid; grid-template: 'mini mini' auto 'nombre flecha' auto 'detalle detalle' auto / 1fr 30px; column-gap: 16px; align-items: center;
-  width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none;
 }
 .categoria__mini { grid-area: mini; aspect-ratio: 1 / .92; margin-bottom: 16px; overflow: hidden; border-radius: 14px; }
 .categoria__mini img { display: block; width: 100%; height: 100%; object-fit: cover; }

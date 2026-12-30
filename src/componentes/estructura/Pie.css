@@ -16,3 +16,4 @@
   .pie__enlaces { grid-template-columns: repeat(12, 1fr); margin-block: 88px 96px; }
   .pie__enlaces nav { grid-column: span 3; }
 }
+.pie[data-breve] .pie__enlaces { margin-top: 0; }

@@ -1,4 +1,5 @@
 import { publico } from '../../lib/publico';
+import { Enlace } from '../../lib/ruta';
 import { useRef } from 'react';
 import { TEXTOS } from '../../config/textos';
 import { gsap, MEDIOS, useMovimiento } from '../../lib/movimiento';
@@ -37,7 +38,7 @@ export function Sobre() {
             ))}
           </h2>
           <p>{TEXTOS.sobre.texto}</p>
-          <a className="enlace" href="#como-comprar">{TEXTOS.sobre.enlace}<Icono nombre="flecha" tamano={20} className="flecha" /></a>
+          <Enlace className="enlace" a="/nosotros/">{TEXTOS.sobre.enlace}<Icono nombre="flecha" tamano={20} className="flecha" /></Enlace>
         </div>
       </div>
     </section>

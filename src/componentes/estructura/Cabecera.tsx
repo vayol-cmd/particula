@@ -2,17 +2,21 @@ import { publico } from '../../lib/publico';
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIAS } from '../../datos/catalogo';
 import { useCarrito } from '../../estado/carrito';
-import { useInterfaz, type Filtro } from '../../estado/interfaz';
+import { useInterfaz } from '../../estado/interfaz';
+import { Enlace, useRuta } from '../../lib/ruta';
+import { rutaTienda } from '../../lib/vistas';
 import { contar } from '../../lib/pedido';
 import { unidades } from '../../lib/formato';
 import { Icono } from '../base/Icono';
 import { Panel } from '../base/Panel';
 import './Cabecera.css';
 
-const TIENDA: { id: Filtro; nombre: string }[] = [{ id: 'todos', nombre: 'Todos los productos' }, ...CATEGORIAS];
+const TIENDA = [{ a: '/tienda/', nombre: 'Todos los productos' }, ...CATEGORIAS.map((c) => ({ a: rutaTienda(c.id), nombre: c.nombre }))];
 
 export function Cabecera() {
-  const { panel, abrir, cerrar, mostrarTienda } = useInterfaz();
+  const { panel, abrir, cerrar } = useInterfaz();
+  const { ruta } = useRuta();
+  const aqui = (a: string) => (ruta === a ? 'page' : undefined);
   const total = contar(useCarrito());
   const [compacta, setCompacta] = useState(false);
   const centinela = useRef<HTMLDivElement>(null);
@@ -31,13 +35,13 @@ export function Cabecera() {
           <button type="button" className="boton-icono cabecera__menu" onClick={() => abrir('menu')} aria-label="Abrir menú" aria-haspopup="dialog">
             <Icono nombre="menu" />
           </button>
-          <a className="cabecera__logo" href="#inicio" aria-label="Partícula, volver al inicio">
+          <Enlace className="cabecera__logo" a="/" aria-label="Partícula, volver al inicio">
             <img src={publico('/marca/Particula_Logotipo_Marfil.svg')} width="950" height="272" alt="" />
-          </a>
+          </Enlace>
           <nav className="cabecera__nav" aria-label="Principal">
-            <MenuTienda elegir={(f) => mostrarTienda(f)} />
-            <a href="#nosotros">Nosotros</a>
-            <a href="#contacto">Contacto</a>
+            <MenuTienda ruta={ruta} />
+            <Enlace a="/nosotros/" aria-current={aqui('/nosotros/')}>Nosotros</Enlace>
+            <Enlace a="/contacto/" aria-current={aqui('/contacto/')}>Contacto</Enlace>
           </nav>
           <div className="cabecera__acciones">
             <button type="button" className="cabecera__accion cabecera__buscar" aria-label="Buscar" onClick={() => abrir('buscar')} aria-haspopup="dialog">
@@ -55,13 +59,14 @@ export function Cabecera() {
         <nav className="panel__cuerpo menu" aria-label="Menú">
           <p className="menu__grupo" id="menu-tienda">Tienda</p>
           <ul aria-labelledby="menu-tienda">
-            {TIENDA.map((t) => <li key={t.id}><button type="button" className="menu__grande" onClick={() => mostrarTienda(t.id)}>{t.nombre}</button></li>)}
+            {TIENDA.map((t) => <li key={t.a}><Enlace a={t.a} className="menu__grande" aria-current={aqui(t.a)} onClick={cerrar}>{t.nombre}</Enlace></li>)}
           </ul>
           <ul className="menu__resto">
+            <li><Enlace a="/" aria-current={aqui('/')} onClick={cerrar}>Inicio</Enlace></li>
             <li><button type="button" onClick={() => abrir('buscar')}><Icono nombre="buscar" />Buscar</button></li>
-            <li><a href="#nosotros" onClick={cerrar}>Nosotros</a></li>
-            <li><a href="#como-comprar" onClick={cerrar}>Cómo comprar</a></li>
-            <li><a href="#contacto" onClick={cerrar}>Contacto</a></li>
+            <li><Enlace a="/nosotros/" onClick={cerrar}>Nosotros</Enlace></li>
+            <li><Enlace a="/#como-comprar" onClick={cerrar}>Cómo comprar</Enlace></li>
+            <li><Enlace a="/contacto/" onClick={cerrar}>Contacto</Enlace></li>
           </ul>
         </nav>
       </Panel>
@@ -69,7 +74,7 @@ export function Cabecera() {
   );
 }
 
-function MenuTienda({ elegir }: { elegir: (f: Filtro) => void }) {
+function MenuTienda({ ruta }: { ruta: string }) {
   const [abierto, setAbierto] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
@@ -87,12 +92,12 @@ function MenuTienda({ elegir }: { elegir: (f: Filtro) => void }) {
       onKeyDown={(e) => { if (e.key === 'Escape' && abierto) { setAbierto(false); boton.current?.focus(); } }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAbierto(false); }}
     >
-      <button ref={boton} type="button" aria-expanded={abierto} aria-controls="desplegable-tienda" onClick={() => setAbierto((a) => !a)}>
+      <button ref={boton} type="button" data-aqui={/^\/(tienda|producto)\//.test(ruta) || undefined} aria-expanded={abierto} aria-controls="desplegable-tienda" onClick={() => setAbierto((a) => !a)}>
         Tienda<Icono nombre="abajo" tamano={18} />
       </button>
       <ul id="desplegable-tienda" className="desplegable__lista" data-abierto={abierto || undefined}>
         {TIENDA.map((t) => (
-          <li key={t.id}><button type="button" onClick={() => { setAbierto(false); elegir(t.id); }}>{t.nombre}</button></li>
+          <li key={t.a}><Enlace a={t.a} aria-current={ruta === t.a ? 'page' : undefined} onClick={() => setAbierto(false)}>{t.nombre}</Enlace></li>
         ))}
       </ul>
     </div>

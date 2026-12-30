@@ -69,7 +69,6 @@ button, a, summary, label { touch-action: manipulation; }
 .cantidad button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .cantidad button:disabled { opacity: .35; cursor: default; }
 .cantidad output { min-width: 2ch; text-align: center; font-weight: 700; color: var(--particula-tinta); font-variant-numeric: tabular-nums; }
-.ficha__compra .cantidad button { height: 50px; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero__linea > span, .cabecera__cuenta, .boton__gota { animation: none !important; }
@@ -77,3 +76,12 @@ button, a, summary, label { touch-action: manipulation; }
   .boton, .boton__cara, .flecha, .categorias__gota, .desplegable__lista, .pregunta svg { transform: none; transition-property: opacity, background-color, color, visibility; }
   .pregunta[open] svg { transform: rotate(45deg); }
 }
+
+#contenido:focus { outline: none; }
+/* cambio de página: la foto de la tarjeta viaja hasta la ficha */
+.cabecera { view-transition-name: cabecera; }
+.galeria__principal { view-transition-name: foto-producto; }
+::view-transition-group(cabecera) { z-index: 2; animation-duration: .01s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+::view-transition-group(foto-producto) { animation-duration: .5s; animation-timing-function: var(--curva); overflow: clip; }
+::view-transition-old(foto-producto), ::view-transition-new(foto-producto) { height: 100%; object-fit: cover; animation-duration: .3s; }

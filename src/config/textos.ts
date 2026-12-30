@@ -1,6 +1,6 @@
 import { publico } from '../lib/publico';
 
-/** Todos los textos editables del Home. */
+/** Todos los textos editables del sitio. */
 export const TEXTOS = {
   hero: {
     titulo: ['Todo empieza', 'con una', 'partícula.'],
@@ -36,4 +36,35 @@ export const TEXTOS = {
       { tema: 'Precio por confirmar', foto: publico('/fotos/productos/vitamina-e.webp'), p: '¿Qué significa «Precio por confirmar»?', r: 'Puedes agregar el producto al carrito y te confirmamos el valor por WhatsApp antes de cerrar el pedido.' },
     ],
   },
+  tienda: {
+    titulo: 'Todos los productos',
+    bajada: 'Insumos, activos y cosmética en un solo lugar.',
+    vacio: 'No encontramos productos con esa selección.',
+  },
+  /** Texto provisional: describe solo cómo funciona la tienda. */
+  nosotros: {
+    titulo: ['La ciencia', 'de lo simple.'],
+    que: { titulo: '¿Qué es Partícula?', texto: 'Partícula reúne insumos, activos y cosmética en una tienda fácil de recorrer. Eliges lo que necesitas y cerramos el pedido contigo.' },
+    filosofia: {
+      titulo: 'Nuestra filosofía',
+      frase: 'Mostrar lo esencial.',
+      texto: 'Qué es cada producto, en qué presentación viene y cuánto cuesta. Si un dato está por confirmar, te lo decimos antes de cerrar el pedido.',
+    },
+    valores: [
+      { titulo: 'Claridad', texto: 'Ves la presentación, el precio y la disponibilidad antes de agregar un producto.', foto: 'insumos' },
+      { titulo: 'Libertad', texto: 'Compras sin crear una cuenta y cambias tu pedido las veces que quieras.', foto: 'activos' },
+      { titulo: 'Cercanía', texto: 'Confirmamos contigo el total, el pago y la entrega por WhatsApp.', foto: 'cosmetica' },
+    ],
+    cierre: { titulo: 'Todo empieza con una partícula.', cta: 'Explorar productos' },
+  },
+  contacto: {
+    titulo: '¿En qué podemos ayudarte?',
+    bajada: 'Elige un tema. Te llevamos a WhatsApp con el mensaje ya escrito.',
+    temas: [
+      { nombre: 'Consulta general', mensaje: 'Hola, partícula. Tengo una consulta.' },
+      { nombre: 'Un producto', mensaje: 'Hola, partícula. Quisiera consultar la disponibilidad de un producto.' },
+      { nombre: 'Pago y entrega', mensaje: 'Hola, partícula. Quisiera conocer las opciones de pago y entrega.' },
+    ],
+  },
+  nada: { titulo: 'Esta página no existe.', texto: 'Puede que el enlace haya cambiado. Tu carrito sigue guardado.' },
 } as const;

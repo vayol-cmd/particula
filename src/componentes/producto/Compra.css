@@ -1,0 +1,31 @@
+.presentaciones { width: 100%; margin: 0; padding: 0; border: 0; }
+.presentaciones legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.presentacion {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 50px; padding: 0 16px; margin-bottom: 8px;
+  border: 1px solid var(--linea); border-radius: 10px; cursor: pointer; transition: background-color .16s ease, border-color .16s ease;
+}
+.presentacion input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.presentacion:has(:checked) { background: var(--particula-lavanda); border-color: var(--particula-azul); }
+.presentacion:has(:checked) span:first-of-type { font-weight: 700; }
+.presentacion:has(:focus-visible) { outline: 3px solid var(--particula-azul); outline-offset: 2px; }
+.presentacion__estado { font-variant-numeric: tabular-nums; }
+.compra__precio { font-size: clamp(24px, 1.9vw, 38px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: var(--particula-azul); font-variant-numeric: tabular-nums; }
+.compra__error { font-weight: 700; color: var(--particula-azul); }
+.compra__botones { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.compra__botones .boton { flex: 1 1 200px; }
+.compra__botones .cantidad button { height: 50px; }
+.compra__agotado { display: grid; justify-items: start; gap: 16px; font-weight: 700; }
+.barra-compra { display: none; }
+@media (max-width: 899px) {
+  .barra-compra {
+    position: fixed; z-index: 15; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px var(--margen) max(10px, env(safe-area-inset-bottom));
+    background: var(--particula-marfil); border-top: 1px solid var(--linea); visibility: hidden; transform: translateY(100%); transition: transform .22s var(--curva), visibility .22s;
+  }
+  .barra-compra[data-visible] { visibility: visible; transform: none; }
+  .barra-compra p { display: grid; min-width: 0; line-height: 1.25; }
+  .barra-compra strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--particula-azul); }
+  .barra-compra span { font-size: 16px; }
+  .barra-compra .boton { flex: none; min-width: 128px; }
+  body:has(.barra-compra) .pie { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .barra-compra { transition: none; } }

@@ -1,0 +1,79 @@
+.esencia { background: #e6e1d6; }
+.esencia__fijo { position: relative; overflow: clip; }
+.esencia__foto, .esencia__foto img { display: block; width: 100%; }
+.esencia__foto { overflow: hidden; }
+.esencia__foto img { height: 60svh; object-fit: cover; object-position: 50% 0; }
+.esencia h1 { position: relative; padding: 28px var(--margen) 40px; font-size: clamp(46px, 14vw, 104px); line-height: .98; letter-spacing: -.045em; color: var(--particula-azul); }
+.esencia h1 span { display: block; }
+
+.que-es { background: var(--particula-azul); color: var(--particula-marfil); }
+.que-es__fijo { padding: var(--seccion) var(--margen); }
+.que-es h2, .filosofia h2 { font-size: clamp(18px, 1.5vw, 30px); letter-spacing: -.015em; }
+.que-es__texto { max-width: 24ch; margin-top: 20px; font-size: clamp(34px, 5vw, 108px); font-weight: 700; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+
+.filosofia { background: var(--particula-lavanda); }
+.filosofia__foto { overflow: hidden; }
+.filosofia__foto img { display: block; width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; object-position: 70% 50%; }
+.filosofia__texto { padding: 36px var(--margen) var(--seccion); }
+.filosofia h2, .filosofia__frase { color: var(--particula-azul); }
+.filosofia__frase { max-width: 9ch; margin: 12px 0 20px; font-size: clamp(48px, 6.4vw, 136px); font-weight: 700; line-height: .98; letter-spacing: -.045em; }
+.filosofia__texto > p:last-child { max-width: 38ch; font-size: clamp(17px, 1.3vw, 25px); }
+
+.valores { padding: var(--seccion) var(--margen); display: grid; gap: 20px; }
+.valor { display: grid; overflow: hidden; border-radius: 24px; background: var(--particula-azul); color: var(--particula-marfil); }
+.valor:nth-child(2) { background: var(--particula-lavanda); color: var(--particula-tinta); }
+.valor:nth-child(3) { background: var(--particula-blanco); color: var(--particula-tinta); }
+.valor:nth-child(n + 2) h2 { color: var(--particula-azul); }
+.valor__texto { padding: 32px 24px 28px; }
+.valor h2 { font-size: clamp(44px, 7.4vw, 164px); line-height: .98; letter-spacing: -.05em; }
+.valor p { max-width: 32ch; margin-top: 16px; font-size: clamp(18px, 1.5vw, 30px); line-height: 1.4; }
+.valor__foto { aspect-ratio: 16 / 10; overflow: hidden; }
+.valor__foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 25% 50%; }
+
+.cierre { display: grid; justify-items: start; gap: 28px; padding: 24px var(--margen) calc(var(--seccion) * 1.2); }
+.cierre h2 { max-width: 12ch; font-size: clamp(46px, 8.4vw, 188px); line-height: .96; letter-spacing: -.05em; color: var(--particula-azul); text-wrap: balance; }
+
+@media (min-width: 900px) {
+  .esencia__foto img { height: 100svh; min-height: 560px; object-position: 50% 100%; }
+  .esencia h1 { position: absolute; padding: 0; left: 58%; right: 24px; top: 50%; transform: translateY(-50%); font-size: clamp(56px, 6vw, 144px); }
+  .que-es__fijo { padding: 12svh max(var(--margen), 7vw); }
+  .filosofia__fijo { position: relative; height: 100svh; min-height: 560px; overflow: clip; }
+  .filosofia__foto { position: absolute; inset: 0; clip-path: ellipse(62% 112% at 100% 50%); }
+  .filosofia__foto img { height: 100%; aspect-ratio: auto; object-position: 100% 50%; }
+  .filosofia__texto { position: absolute; top: 50%; left: max(var(--margen), 5vw); width: 30vw; padding: 0; transform: translateY(-50%); }
+  .filosofia__frase { font-size: clamp(46px, 5vw, 116px); }
+  .valores { gap: 32px; padding-inline: 2.6vw; }
+  .valor { grid-template-columns: 46fr 54fr; height: min(78svh, 860px); min-height: 440px; border-radius: 32px; }
+  .valor__texto { align-self: center; padding: 40px 4vw; }
+  .valor__foto { aspect-ratio: auto; min-height: 0; }
+  .cierre { grid-template-columns: 1fr auto; align-items: end; padding-inline: max(var(--margen), 5vw); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .esencia__foto img { animation: acerca linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes acerca { to { transform: scale(1.35) translateY(8%); } }
+    /* la gota abre la sección azul como una lente */
+    .que-es { view-timeline: --que block; }
+    .que-es__texto span { animation: enciende linear both; animation-timeline: --que; animation-range: entry calc(55% + var(--p) * 80%) entry calc(75% + var(--p) * 80%); }
+    @keyframes enciende { from { color: #7f83ea; } }
+    .valor__foto img { animation: asienta linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .cierre h2 { animation: emerge linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; --desde: 120px; }
+    @media (max-width: 899px) { .filosofia__foto { animation: lente-baja linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; } @keyframes lente-baja { from { clip-path: circle(20% at 70% 50%); } to { clip-path: circle(100% at 60% 50%); } } }
+    @media (min-width: 900px) {
+      .esencia { height: 150svh; margin-bottom: -50svh; }
+      .esencia__fijo { position: sticky; top: 0; }
+      .que-es { position: relative; height: 210svh; }
+      .que-es__fijo { position: sticky; top: 0; display: grid; align-content: center; height: 100svh; }
+      .que-es { animation: abre-gota linear both; animation-timeline: --que; animation-range: entry 0% entry 100%; }
+      @keyframes abre-gota { from { clip-path: ellipse(4% 3% at 50% 6%); } 60% { clip-path: ellipse(52% 24% at 50% 24.5%); } to { clip-path: ellipse(150% 110% at 50% 30%); } }
+      .que-es__texto span { animation-range: contain calc(4% + var(--p) * 62%) contain calc(20% + var(--p) * 62%); }
+      .filosofia { height: 190svh; view-timeline: --filo block; }
+      .filosofia__fijo { position: sticky; top: 0; }
+      .filosofia__foto { animation: lente-filo linear both; animation-timeline: --filo; animation-range: entry 40% contain 70%; }
+      @keyframes lente-filo { from { clip-path: ellipse(9% 14% at 76% 52%); } to { clip-path: ellipse(62% 112% at 100% 50%); } }
+      .filosofia__foto img { animation: asoma linear both; animation-timeline: --filo; animation-range: entry 40% contain 80%; }
+      /* las tarjetas se apilan */
+      .valor { position: sticky; top: calc(var(--cabecera-compacta) + 24px + var(--i) * 22px); }
+    }
+  }
+}

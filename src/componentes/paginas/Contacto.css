@@ -1,0 +1,26 @@
+.portada--contacto { padding: calc(var(--cabecera) + 20px) 0 0; }
+.portada--contacto .portada__texto { padding: 0 var(--margen) 40px; }
+.portada--contacto h1 { font-size: clamp(42px, 12vw, 64px); }
+.portada--contacto .portada__foto { position: relative; inset: auto; width: 100%; height: min(84vw, 520px); margin: 0; border-radius: 0; clip-path: ellipse(120% 100% at 50% 100%); }
+.temas-contacto { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 16px; padding: 0; border: 0; }
+.temas-contacto label { position: relative; cursor: pointer; }
+.temas-contacto input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.temas-contacto span { display: flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1px solid var(--particula-lavanda); border-radius: 99px; transition: background-color .18s ease, color .18s ease; }
+.temas-contacto :checked + span { background: var(--particula-marfil); border-color: var(--particula-marfil); color: var(--particula-azul); font-weight: 700; }
+.temas-contacto :focus-visible + span { outline: 3px solid var(--particula-lima); outline-offset: 2px; }
+.mensaje-contacto { max-width: 540px; margin-bottom: 16px; padding: 14px 18px 10px; border-radius: 18px 18px 18px 4px; background: var(--particula-marfil); color: var(--particula-tinta); }
+.mensaje-contacto:focus-within { outline: 3px solid var(--particula-lima); outline-offset: 2px; }
+.mensaje-contacto label { font-size: 15px; font-weight: 700; color: var(--particula-azul); }
+.mensaje-contacto textarea { display: block; width: 100%; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 18px; line-height: 1.4; outline: none; resize: none; }
+.numero-contacto { margin-top: 16px; }
+.numero-contacto strong { white-space: nowrap; }
+.numero-contacto .enlace { display: flex; color: inherit; }
+@media (min-width: 900px) {
+  .portada--contacto { min-height: max(100svh, 700px); padding: var(--cabecera) 0 0; }
+  .portada--contacto .portada__texto { padding: 24px 32px 32px max(var(--margen), 7vw); }
+  .portada--contacto h1 { max-width: 10ch; font-size: clamp(48px, min(5.2vw, 9.4svh), 120px); }
+  .portada--contacto .portada__foto { width: 100%; height: auto; clip-path: ellipse(112% 120% at 112% 50%); }
+  .portada--contacto .portada__foto img { object-position: 50% 50%; }
+  .numero-contacto .enlace { display: inline-flex; margin-left: 14px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) { .portada--contacto .portada__foto { animation: none; } }

@@ -1,0 +1,10 @@
+.cuadricula { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--calle); margin: 0; padding: 0; list-style: none; }
+.cuadricula > li { display: grid; }
+@media (min-width: 700px) {
+  .cuadricula { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 48px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) { .cuadricula[data-recortada] > li:nth-child(4) { display: none; } }
+@media (min-width: 1024px) { .cuadricula { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* profundidad: las columnas suben desde distancias distintas */
+.cuadricula > li:nth-child(2n) { --desde: 120px; }
+@media (min-width: 1024px) { .cuadricula > li:nth-child(4n + 2) { --desde: 130px; } .cuadricula > li:nth-child(4n + 3) { --desde: 190px; } .cuadricula > li:nth-child(4n) { --desde: 250px; } }

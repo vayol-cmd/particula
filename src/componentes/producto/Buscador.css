@@ -7,7 +7,7 @@
 .buscador__estado { margin: 20px 0 8px; }
 .buscador__lista { margin: 0; padding: 0; list-style: none; }
 .buscador__lista li + li { border-top: 1px solid var(--linea); }
-.buscador__lista button { display: grid; grid-template-columns: 72px 1fr 24px; gap: 16px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+.buscador__lista a { display: grid; grid-template-columns: 72px 1fr 24px; gap: 16px; align-items: center; width: 100%; padding: 10px 0; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; text-decoration: none; }
 .buscador__lista strong, .buscador__lista .flecha { color: var(--particula-azul); }
 .buscador__categorias { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-.buscador__categorias button { min-height: 48px; padding: 0; border: 0; background: none; color: var(--particula-azul); font: inherit; font-size: 24px; font-weight: 700; letter-spacing: -.03em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; cursor: pointer; }
+.buscador__categorias a { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: var(--particula-azul); font: inherit; font-size: 24px; font-weight: 700; letter-spacing: -.03em; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; cursor: pointer; }

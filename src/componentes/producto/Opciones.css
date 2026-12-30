@@ -3,21 +3,6 @@
 .ficha__foto > * { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ficha__datos { display: grid; gap: 16px; align-content: start; justify-items: start; }
 .ficha__descripcion { margin-top: -12px; max-width: 44ch; }
-.presentaciones { width: 100%; margin: 0; padding: 0; border: 0; }
-.presentaciones legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
-.presentacion {
-  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 50px; padding: 0 16px; margin-bottom: 8px;
-  border: 1px solid var(--linea); border-radius: 10px; cursor: pointer; transition: background-color .16s ease, border-color .16s ease;
-}
-.presentacion input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.presentacion:has(:checked) { background: var(--particula-lavanda); border-color: var(--particula-azul); }
-.presentacion:has(:checked) span:first-of-type { font-weight: 700; }
-.presentacion:has(:focus-visible) { outline: 3px solid var(--particula-azul); outline-offset: 2px; }
-.presentacion__estado { font-variant-numeric: tabular-nums; }
-.ficha__error { font-weight: 700; color: var(--particula-azul); }
-.ficha__compra { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
-.ficha__compra .boton { flex: 1 1 200px; }
-.ficha__agotado { font-weight: 700; }
 @media (min-width: 768px) {
   .ficha { grid-template-columns: 1fr 1fr; gap: 32px; }
   .ficha__foto { height: auto; aspect-ratio: 4 / 5; }

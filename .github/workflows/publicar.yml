@@ -1,7 +1,6 @@
 name: Publicar
+# Pages publica la rama gh-pages; este flujo queda para lanzarlo a mano.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

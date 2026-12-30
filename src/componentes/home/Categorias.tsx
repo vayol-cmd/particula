@@ -1,8 +1,9 @@
 import { publico } from '../../lib/publico';
+import { Enlace } from '../../lib/ruta';
+import { rutaTienda } from '../../lib/vistas';
 import { useRef, useState } from 'react';
 import { TEXTOS } from '../../config/textos';
 import { CATEGORIAS } from '../../datos/catalogo';
-import { useInterfaz } from '../../estado/interfaz';
 import { gsap, ScrollTrigger, useMovimiento } from '../../lib/movimiento';
 import { Burbujas } from '../arte/Burbujas';
 import { Gota } from '../base/Gota';
@@ -18,7 +19,6 @@ const Foto = ({ id }: { id: string }) => (
 );
 
 export function Categorias() {
-  const { mostrarTienda } = useInterfaz();
   const [activa, setActiva] = useState(0);
   const raiz = useRef<HTMLElement>(null);
 
@@ -45,16 +45,16 @@ export function Categorias() {
           <ul className="categorias__lista" style={{ '--activa': activa } as React.CSSProperties}>
             {CATEGORIAS.map((c, i) => (
               <li key={c.id}>
-                <button
-                  type="button" className="categoria" data-activa={i === activa || undefined}
+                <Enlace
+                  a={rutaTienda(c.id)} className="categoria" data-activa={i === activa || undefined}
                   onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActiva(i); }}
-                  onFocus={() => setActiva(i)} onClick={() => mostrarTienda(c.id)}
+                  onFocus={() => setActiva(i)}
                 >
                   <span className="categoria__mini"><Foto id={c.id} /></span>
                   <span className="categoria__nombre">{c.nombre}</span>
                   <span className="categoria__detalle">{c.detalle}</span>
                   <Icono nombre="flecha" tamano={30} className="flecha" />
-                </button>
+                </Enlace>
               </li>
             ))}
             <li className="categorias__gota" aria-hidden="true"><Gota /></li>

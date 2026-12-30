@@ -1,0 +1,29 @@
+.portada { position: relative; display: grid; align-items: center; overflow: clip; padding: calc(var(--cabecera) + 8px) var(--margen) 28px; background: var(--particula-azul); color: var(--particula-marfil); }
+.portada :focus-visible { outline-color: var(--particula-lima); }
+.portada__texto { position: relative; z-index: 1; }
+.portada h1 { font-size: clamp(38px, 11.5vw, 60px); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.portada__bajada { max-width: 34ch; margin-top: 14px; font-size: 17px; }
+.portada__foto { position: absolute; top: calc(var(--cabecera) + 6px); right: max(-21vw, -120px); bottom: 0; width: min(62vw, 360px); height: min(62vw, 360px); margin-block: auto; border-radius: 50%; overflow: hidden; }
+.portada__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899px) { .portada--tienda { min-height: calc(var(--cabecera) + min(62vw, 372px)); } .portada--tienda :is(h1, .portada__bajada) { max-width: 54vw; } }
+@media (min-width: 900px) {
+  .portada { grid-template-columns: 47fr 53fr; min-height: clamp(400px, 56svh, 640px); padding: var(--cabecera) 0 0; }
+  .portada__texto { padding: 24px 32px 40px max(var(--margen), 2.6vw); }
+  .portada h1 { font-size: clamp(56px, 6.4vw, 132px); }
+  .portada__bajada { font-size: clamp(18px, 1.3vw, 25px); margin-top: 20px; }
+  /* el borde izquierdo es el arco de una lente enorme */
+  .portada__foto { position: relative; inset: auto; align-self: stretch; width: 100%; height: auto; margin: 0; border-radius: 0; clip-path: ellipse(112% 150% at 112% 50%); }
+  .portada__foto img { position: absolute; inset: 0; object-position: 30% 50%; }
+}
+@media (min-width: 900px) { .portada--nada { min-height: 74svh; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portada__foto { animation: lente-m .9s var(--curva) both; }
+  .portada__foto img { animation: asoma 1.4s var(--curva) both; }
+  .portada h1, .portada__bajada { animation: sube .7s var(--curva) both; }
+  .portada__bajada { animation-delay: .07s; }
+  @media (min-width: 900px) { .portada__foto { animation-name: lente; } }
+  @keyframes lente { from { clip-path: ellipse(30% 40% at 112% 50%); } }
+  @keyframes lente-m { from { clip-path: circle(12% at 70% 50%); } to { clip-path: circle(50%); } }
+  @keyframes asoma { from { transform: scale(1.25); } }
+  @keyframes sube { from { transform: translateY(28px); } }
+}

@@ -9,31 +9,42 @@ import { Hero } from './componentes/home/Hero';
 import { Preguntas } from './componentes/home/Preguntas';
 import { Sobre } from './componentes/home/Sobre';
 import { Tienda } from './componentes/home/Tienda';
+import { Contacto } from './componentes/paginas/Contacto';
+import { NoExiste } from './componentes/paginas/NoExiste';
+import { Nosotros } from './componentes/paginas/Nosotros';
+import { PaginaProducto } from './componentes/paginas/PaginaProducto';
+import { PaginaTienda } from './componentes/paginas/PaginaTienda';
 import { Buscador } from './componentes/producto/Buscador';
 import { Opciones } from './componentes/producto/Opciones';
 import { ProveedorInterfaz, useInterfaz } from './estado/interfaz';
-import { ScrollTrigger } from './lib/movimiento';
+import { useRuta } from './lib/ruta';
+import { metaDe, vistaDe, type Vista } from './lib/vistas';
 
-function Home() {
-  const { filtro, verTodo } = useInterfaz();
-  // la cuadrícula cambia de alto al filtrar: recalcula los puntos de scroll
-  useEffect(() => ScrollTrigger.refresh(), [filtro, verTodo]);
-  return (
-    <main id="contenido">
-      <Hero /><Categorias /><Tienda /><Sobre /><ComoComprar /><Preguntas />
-    </main>
-  );
+const Home = () => <><Hero /><Categorias /><Tienda /><Sobre /><ComoComprar /><Preguntas /></>;
+
+function Pagina({ vista }: { vista: Vista }) {
+  switch (vista.tipo) {
+    case 'inicio': return <Home />;
+    case 'tienda': return <PaginaTienda categoria={vista.categoria} />;
+    case 'producto': return <PaginaProducto key={vista.producto.id} producto={vista.producto} />;
+    case 'nosotros': return <Nosotros />;
+    case 'contacto': return <Contacto />;
+    default: return <NoExiste />;
+  }
 }
 
 const Anuncios = () => <div className="solo-lector" role="status">{useInterfaz().anuncio}</div>;
 
 export function App() {
+  const vista = vistaDe(useRuta().ruta);
+  const { titulo } = metaDe(vista);
+  useEffect(() => { document.title = titulo; }, [titulo]);
   return (
     <ProveedorInterfaz>
       <a className="saltar" href="#contenido">Saltar al contenido</a>
       <Cabecera />
-      <Home />
-      <Pie />
+      <main id="contenido" tabIndex={-1}><Pagina vista={vista} /></main>
+      <Pie breve={vista.tipo === 'contacto' || vista.tipo === 'nada'} />
       <Buscador /><Opciones /><Carrito />
       <Anuncios />
     </ProveedorInterfaz>
