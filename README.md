@@ -14,14 +14,14 @@ npm test          # carrito, búsqueda, filtros, rutas y mensaje de WhatsApp
 
 | Qué | Archivo |
 | --- | --- |
-| Número de WhatsApp, modo demostración, políticas, horarios y redes | `src/config/sitio.ts` |
-| Textos de todas las páginas | `src/config/textos.ts` |
-| Productos, precios (en centavos) y presentaciones | `src/datos/catalogo.ts` |
-| Fotos de producto | `public/fotos/productos/`: `id.webp` cuadrada para la lista, `id-g.webp` e `id-2.webp` (4:3) para la ficha |
-| Características, uso y precauciones de la ficha | `detalles`, `uso` y `precauciones` en `src/datos/catalogo.ts`; lo vacío no se muestra |
-| Fotos de categorías y «La ciencia de lo simple» | `public/fotos/` (`-m` es el recorte para móvil) |
-| Hero: capas de la foto de la gota | `public/fotos/hero/` y `src/componentes/arte/EscenaHero.tsx` |
-| Colores de marca | `src/estilos/marca-colores.css` (copia del kit) |
+| Número de WhatsApp, modo demostración, políticas, horarios y redes | `codigo/src/config/sitio.ts` |
+| Textos de todas las páginas | `codigo/src/config/textos.ts` |
+| Productos, precios (en centavos) y presentaciones | `codigo/src/datos/catalogo.ts` |
+| Fotos de producto | `codigo/public/fotos/productos/`: `id.webp` cuadrada para la lista, `id-g.webp` e `id-2.webp` (4:3) para la ficha |
+| Características, uso y precauciones de la ficha | `detalles`, `uso` y `precauciones` en `codigo/src/datos/catalogo.ts`; lo vacío no se muestra |
+| Fotos de categorías y «La ciencia de lo simple» | `codigo/public/fotos/` (`-m` es el recorte para móvil) |
+| Hero: capas de la foto de la gota | `codigo/public/fotos/hero/` y `codigo/src/componentes/arte/EscenaHero.tsx` |
+| Colores de marca | `codigo/src/estilos/marca-colores.css` (copia del kit) |
 
 ## Páginas
 
@@ -32,12 +32,17 @@ npm test          # carrito, búsqueda, filtros, rutas y mensaje de WhatsApp
 | `/producto/<id>/` | Ficha de cada producto del catálogo |
 | `/nosotros/`, `/contacto/` | Marca y consultas |
 
-Las rutas están en `src/lib/vistas.ts`. Al compilar se guarda un HTML por página y un `404.html`, así que cada dirección se puede recargar y compartir.
+Las rutas están en `codigo/src/lib/vistas.ts`. Al compilar se guarda un HTML por página y un `404.html`, así que cada dirección se puede recargar y compartir.
 
-`Assets/` conserva los originales de marca y fotografía. Está solo en local, fuera del repositorio. La web usa copias en `public/`.
+`Assets/` conserva los originales de marca y fotografía. Está solo en local, fuera del repositorio. La web usa copias en `codigo/public/`.
 
 ## Publicación
 
-GitHub Pages sirve la rama `gh-pages`, que contiene el sitio compilado. En Settings > Pages debe quedar elegida esa rama con la carpeta `/ (root)`; `main` tiene el código fuente y se vería en blanco. Para actualizarla: `BASE=/particula/ npm run build` y subir el contenido de `dist/` a `gh-pages`. El flujo `publicar.yml` hace lo mismo a mano si se cambia la fuente a GitHub Actions.
+GitHub Pages sirve la rama `main`, carpeta `/ (root)`. Por eso la raíz contiene el sitio ya compilado (`index.html`, `tienda/`, `producto/`, `fotos/`, `estatico/`…) y el código que se edita está en `codigo/`. No edites los archivos compilados: se reemplazan en cada publicación.
+
+```bash
+npm run publicar   # compila y actualiza la raíz
+git add -A && git commit -m "Actualizar sitio" && git push
+```
 
 Al cargar el inventario real, cambia `CATALOGO_DE_DEMOSTRACION` a `false`: quita los avisos y «Pedido de prueba» del mensaje.

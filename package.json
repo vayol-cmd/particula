@@ -7,8 +7,9 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build --base=${BASE:-/} && vite build --base=${BASE:-/} --ssr src/entrada-servidor.tsx --outDir .ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build --base=${BASE:-/} && vite build --base=${BASE:-/} --ssr src/entrada-servidor.tsx --outDir ../.ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "publicar": "node scripts/publicar.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^6.0.2",

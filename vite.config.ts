@@ -21,6 +21,9 @@ const pagina404: Plugin = {
 };
 
 export default defineConfig(({ isPreview }) => ({
+  // el código vive en codigo/; la raíz del repositorio contiene el sitio compilado
+  root: 'codigo',
+  build: { outDir: '../dist', emptyOutDir: true, assetsDir: 'estatico' },
   appType: isPreview ? 'mpa' : 'spa',
   plugins: [react(), pagina404],
   server: { port: 5173, strictPort: true },
